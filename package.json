@@ -1,0 +1,29 @@
+{
+  "name": "@roonaan/loggable",
+  "version": "0.1.0",
+  "description": "TypeScript logger with structured data, Loggable interface, and dev-friendly console output",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "test": "vitest run",
+    "demo": "npm run dev",
+    "dev": "concurrently \"npm run build:watch\" \"vite --config vite.config.js\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com:roonaan/Loggable.git"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "concurrently": "^9.2.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.8",
+    "vitest": "^4.1.3"
+  }
+}

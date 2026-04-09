@@ -1,0 +1,9 @@
+export { defaultPalette } from './default.js';
+export { bluePalette } from './blue.js';
+export { grayPalette } from './gray.js';
+export { greenPalette } from './green.js';
+export { orangePalette } from './orange.js';
+export { purplePalette } from './purple.js';
+export { redPalette } from './red.js';
+export { tealPalette } from './teal.js';
+export { yellowPalette } from './yellow.js';
