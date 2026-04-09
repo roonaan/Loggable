@@ -1,25 +1,17 @@
 # Loggable
 
-TypeScript logger with structured data, Loggable interface, and dev-friendly console output
-
-## Features
-
-- 🎨 **Beautiful Console Output** - Customizable color palettes with styled log levels
-- 📦 **Structured Logging** - Implement the `Loggable` interface for clean object serialization
-- 🎯 **Layer Separation** - Use different loggers for different parts of your app with distinct themes
-- 🌳 **Tree-Shakable** - Import only the palettes you need for optimal bundle size
-- ⚡ **Dynamic Defaults** - Pattern-based configuration for automatic palette assignment
+Console logger with structured data, Loggable interface, and dev-friendly console output
 
 ## Installation
 
 ```bash
-npm install loggable
+npm install @roonaan/loggable
 ```
 
 ## Basic Usage
 
 ```typescript
-import { Logger, greenPalette } from 'loggable';
+import { Logger, greenPalette } from '@roonaan/loggable';
 
 // Create a logger with a tag and optional palette
 const logger = new Logger('MyApp', { palette: greenPalette });
@@ -36,7 +28,7 @@ logger.debug('Debug info', { data: 'details' });
 Implement the `Loggable` interface to control how your objects are logged:
 
 ```typescript
-import { Logger, Loggable, bluePalette } from 'loggable';
+import { Logger, Loggable, bluePalette } from '@roonaan/loggable';
 
 class User implements Loggable {
   constructor(private id: number, private name: string) {}
@@ -56,7 +48,7 @@ logger.info('User logged in', new User(123, 'Alice'));
 Use `Logger.setDefaults()` to automatically assign palettes based on logger tag patterns. This is useful for ensuring consistent theming across your application without passing palette options to every logger.
 
 ```typescript
-import { Logger, greenPalette, redPalette, tealPalette, purplePalette } from 'loggable';
+import { Logger, greenPalette, redPalette, tealPalette, purplePalette } from '@roonaan/loggable';
 
 // Configure pattern-based defaults
 Logger.setDefaults([
@@ -67,13 +59,13 @@ Logger.setDefaults([
 ]);
 
 // Loggers now automatically get the matching palette based on their tag
-const apiLogger = new Logger('API_Service');    // auto-gets redPalette
-const uiLogger = new Logger('UI_Events');       // auto-gets tealPalette
+const apiLogger = new Logger('API:Service');    // auto-gets redPalette
+const uiLogger = new Logger('UI:Events');       // auto-gets tealPalette
 const utilsLogger = new Logger('Utils');        // auto-gets greenPalette
 const bootLogger = new Logger('Boot');          // auto-gets purplePalette
 
 // Override defaults with explicit options if needed
-const customLogger = new Logger('UI_Custom', { palette: customPalette });
+const customLogger = new Logger('UI:Custom', { palette: customPalette });
 ```
 
 **How it works:**
@@ -131,15 +123,16 @@ Choose from 9 pre-designed palettes:
 - `grayPalette` - Neutral gray theme for utility operations
 - `tealPalette` - Modern teal theme for user interactions
 
-Each palette includes styled entries for `debug`, `info`, `warn`, and `error` levels.
+Each palette includes styled entries for `debug`, `log`, `info`, `warn`, and `error` levels.
 
 ## Creating Custom Palettes
 
 ```typescript
-import { Logger, Palette } from 'loggable';
+import { Logger, Palette } from '@roonaan/loggable';
 
 const customPalette: Palette = {
   debug: { color: '#888', background: '#f0f0f0' },
+  log: { color: '#888', background: '#f0f0f0' },
   info: { color: '#0066cc', background: '#e6f2ff', fontWeight: 'bold' },
   warn: { color: '#ff8800', fontWeight: 'bold' },
   error: { color: '#cc0000', background: '#ffe6e6', fontWeight: 'bold' },
@@ -175,34 +168,6 @@ Set a custom time function for log timestamps, or use predefined formats.
 - `info(...args): void` - Log at info level
 - `warn(...args): void` - Log at warn level
 - `error(...args): void` - Log at error level
-
-### Types
-
-```typescript
-interface Loggable {
-  toLogData(): Record<string, any>;
-}
-
-interface LoggerOptions {
-  palette?: Palette;
-}
-
-interface LoggerDefaultRule {
-  pattern: RegExp;
-  options: LoggerOptions;
-}
-
-type Palette = Record<LogLevel, PaletteEntry>;
-
-type PaletteEntry = {
-  color: string;
-  background?: string;
-  fontWeight?: 'normal' | 'bold';
-  fontStyle?: 'normal' | 'italic';
-};
-
-type LogLevel = 'debug' | 'info' | 'warn' | 'error';
-```
 
 ## License
 
